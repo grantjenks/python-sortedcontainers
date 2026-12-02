@@ -18,6 +18,7 @@ Sorted dict implementations:
 
 import warnings
 from collections.abc import ItemsView, KeysView, Mapping, Sequence, ValuesView
+from functools import partial
 from itertools import chain
 
 from .sortedlist import SortedList, recursive_repr
@@ -604,9 +605,8 @@ class SortedKeysView(KeysView, Sequence):
 
     __slots__ = ()
 
-    @classmethod
-    def _from_iterable(cls, it):
-        return SortedSet(it)
+    def _from_iterable(self, it):
+        return SortedSet(it, key=self._mapping.key)
 
     def __getitem__(self, index):
         """Lookup key at `index` in sorted keys views.
@@ -651,9 +651,13 @@ class SortedItemsView(ItemsView, Sequence):
 
     __slots__ = ()
 
-    @classmethod
-    def _from_iterable(cls, it):
-        return SortedSet(it)
+    @staticmethod
+    def _item_key(key, item):
+        return key(item[0])
+
+    def _from_iterable(self, it):
+        key = self._mapping.key
+        return SortedSet(it, key=None if key is None else partial(self._item_key, key))
 
     def __getitem__(self, index):
         """Lookup item at `index` in sorted items view.

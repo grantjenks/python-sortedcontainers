@@ -440,6 +440,12 @@ def test_keysview():
     assert repr(keys) == "SortedKeysView(SortedDict({'a': 0, 'b': 1}))"
 
 
+def test_set_operations_on_keyed_views():
+    mapping = SortedDict(abs, {2j: 'b', 1j: 'a'})
+    assert list(mapping.keys() & {2j, 1j}) == [1j, 2j]
+    assert list(mapping.items() | {(3j, 'c')}) == [(1j, 'a'), (2j, 'b'), (3j, 'c')]
+
+
 def test_valuesview():
     mapping = [(val, pos) for pos, val in enumerate(string.ascii_lowercase)]
     temp = SortedDict(mapping[:13])
