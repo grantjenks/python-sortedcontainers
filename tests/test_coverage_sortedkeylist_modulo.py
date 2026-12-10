@@ -743,6 +743,12 @@ def test_op_add():
     assert that == (this * 4)
 
 
+def test_reflected_add_keeps_left_operand_first_on_ties():
+    result = [12, 11, 21] + SortedKeyList([1, 2], key=modulo)
+    assert result.key is modulo
+    assert result == [11, 21, 1, 12, 2]
+
+
 def test_eq():
     this = SortedKeyList(range(10), key=modulo)
     this._reset(4)
