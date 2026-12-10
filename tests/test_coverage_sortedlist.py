@@ -576,6 +576,11 @@ def test_op_add():
     assert that == (this * 4)
 
 
+def test_reflected_add_keeps_left_operand_first_on_ties():
+    result = [1, 2] + SortedList([1.0, 2.0])
+    assert list(map(type, result)) == [int, float, int, float]
+
+
 def test_eq():
     this = SortedList(range(10))
     this._reset(4)

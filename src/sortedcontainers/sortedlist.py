@@ -1385,7 +1385,9 @@ class SortedList(MutableSequence):
         values.extend(other)
         return self.__class__(values)
 
-    __radd__ = __add__
+    def __radd__(self, other):
+        """Keep values from the left operand first when sort keys tie."""
+        return self.__class__(chain(other, self))
 
     def __iadd__(self, other):
         """Update sorted list with values from `other`.
@@ -2406,7 +2408,9 @@ class SortedKeyList(SortedList):
         values.extend(other)
         return self.__class__(values, key=self._key)
 
-    __radd__ = __add__
+    def __radd__(self, other):
+        """Keep values from the left operand first when sort keys tie."""
+        return self.__class__(chain(other, self), key=self._key)
 
     def __mul__(self, num):
         """Return new sorted-key list with `num` shallow copies of values.
