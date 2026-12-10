@@ -120,6 +120,22 @@ def test_update_order_consistency():
     assert slt1 == slt2
 
 
+def test_update_incomparable_keys_preserves_invariants():
+    # If sorting the merged values fails, the list must be left unchanged
+    # and internally consistent.
+    def keyf(val):
+        return val if isinstance(val, int) else "x"
+
+    slt = SortedKeyList([1, 2, 3], key=keyf)
+
+    with pytest.raises(TypeError):
+        slt.update(["a", "b", "c", "d"])
+
+    assert list(slt) == [1, 2, 3]
+    assert len(slt) == 3
+    slt._check()
+
+
 def test_contains():
     slt = SortedKeyList(key=modulo)
     slt._reset(7)

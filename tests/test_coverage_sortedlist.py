@@ -61,6 +61,19 @@ def test_update():
     assert all(tup[0] == tup[1] for tup in zip(slt, values))
 
 
+def test_update_incomparable_preserves_invariants():
+    # If sorting the merged values fails, the list must be left unchanged
+    # and internally consistent.
+    slt = SortedList([1, 2, 3])
+
+    with pytest.raises(TypeError):
+        slt.update(["a", "b", "c", "d"])
+
+    assert list(slt) == [1, 2, 3]
+    assert len(slt) == 3
+    slt._check()
+
+
 def test_contains():
     slt = SortedList()
     assert 0 not in slt
