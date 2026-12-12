@@ -2350,36 +2350,13 @@ class SortedKeyList(SortedList):
         if stop <= start:
             raise ValueError(f'{value!r} is not in list')
 
-        _maxes = self._maxes
         key = self._key(value)
-        pos = bisect_left(_maxes, key)
+        start = max(start, self.bisect_key_left(key))
+        stop = min(stop, self.bisect_key_right(key))
 
-        if pos == len(_maxes):
-            raise ValueError(f'{value!r} is not in list')
-
-        stop -= 1
-        _lists = self._lists
-        _keys = self._keys
-        idx = bisect_left(_keys[pos], key)
-        len_keys = len(_keys)
-        len_sublist = len(_keys[pos])
-
-        while True:
-            if _keys[pos][idx] != key:
-                raise ValueError(f'{value!r} is not in list')
-            if _lists[pos][idx] == value:
-                loc = self._loc(pos, idx)
-                if start <= loc <= stop:
-                    return loc
-                elif loc > stop:
-                    break
-            idx += 1
-            if idx == len_sublist:
-                pos += 1
-                if pos == len_keys:
-                    raise ValueError(f'{value!r} is not in list')
-                len_sublist = len(_keys[pos])
-                idx = 0
+        for loc, candidate in enumerate(self.islice(start, stop), start):
+            if candidate == value:
+                return loc
 
         raise ValueError(f'{value!r} is not in list')
 

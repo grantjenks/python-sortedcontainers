@@ -643,6 +643,25 @@ def test_index():
     assert slt.index(0, -1000) == 0
 
 
+@pytest.mark.parametrize('needle', [11, 20])
+def test_index_only_compares_values_in_slice(needle):
+    compared = []
+
+    class Value(int):
+        def __eq__(self, other):
+            compared.append(int(self))
+            return super().__eq__(other)
+
+    values = SortedKeyList(map(Value, range(30)), key=lambda value: 0)
+    values._reset(4)
+    if needle == 11:
+        assert values.index(needle, 9, 12) == 11
+    else:
+        with pytest.raises(ValueError):
+            values.index(needle, 9, 12)
+    assert compared == [9, 10, 11]
+
+
 def test_index_valueerror1():
     slt = SortedKeyList([0] * 10, key=modulo)
     slt._reset(4)
