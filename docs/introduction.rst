@@ -405,23 +405,21 @@ in terms of instance identity, the situation is simplified. For example:
     ...     def __init__(self, name, rank):
     ...         self.name = name
     ...         self.rank = rank
-    ...     def __lt__(self, other):
-    ...         return self.rank < other.rank
 
-The `Record` type now can be stored in :class:`SortedList` because equality
-based on instance identity guarantees the `rank` attributes are equal so long
-as its value has a `total ordering`_.
+Pass the rank as a key to :class:`SortedKeyList`. Two distinct records can
+have the same rank. They occupy the same key range, and membership checks
+compare records within that range for equality.
 
-    >>> alice1 = Record('alice', 1)
-    >>> bob2 = Record('bob', 2)
-    >>> carol3 = Record('carol', 3)
-    >>> bob4 = Record('bob', 4)
-    >>> bob2 != bob4  # <-- Different instances, so unequal. GOOD!
+    >>> from sortedcontainers import SortedKeyList
+    >>> bob = Record('bob', 3)
+    >>> another_bob = Record('bob', 3)
+    >>> sl = SortedKeyList([bob], key=lambda record: record.rank)
+    >>> bob in sl
     True
-    >>> sl = SortedList([alice1, bob2, carol3, bob4])
-    >>> bob2 in sl
-    True
-    >>> bob4 in sl
+    >>> another_bob in sl
+    False
+    >>> sl.add(another_bob)
+    >>> another_bob in sl
     True
 
 The above example displays that all three requirements are followed:
