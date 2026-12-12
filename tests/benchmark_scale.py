@@ -127,9 +127,9 @@ def init_sorted_list(sl, size, moment=5, fraction=0.1):
 
         def __len__(self):
             if moment < 0:
-                return size / half
+                return size // half
             else:
-                return size / load
+                return size // load
 
     for each in PROGRESS(WhileIterator(), 'init-sub'):
         count = int(random.normalvariate(mu, sigma))
@@ -151,13 +151,13 @@ def init_sorted_list(sl, size, moment=5, fraction=0.1):
             count = min(count, load)
             count = max(count, half)
 
-        sl._lists.append(list(xrange(total, total + count)))
+        sl._lists.append(list(range(total, total + count)))
         total += count
 
     sl._len = sum(len(sublist) for sublist in sl._lists)
     sl._maxes[:] = [sublist[-1] for sublist in sl._lists]
 
-    for each in PROGRESS(xrange(len(sl) - size), 'init-del'):
+    for each in PROGRESS(range(len(sl) - size), 'init-del'):
         del sl[random.randrange(len(sl))]
 
     del sl._index[:]
@@ -200,14 +200,14 @@ def delitem(obj, indices):
 
 def randvalues(limit, fraction=0.001):
     "Return fraction of limit random values between 0 and limit."
-    iterable = PROGRESS(xrange(int(limit * fraction)), 'randvalues')
+    iterable = PROGRESS(range(int(limit * fraction)), 'randvalues')
     return [random.randrange(limit) for each in iterable]
 
 
 def randindices(limit, fraction=0.002):
     "Return fraction of limit random indices counting down from limit."
     stop = limit - int(limit * fraction)
-    iterable = PROGRESS(xrange(limit, stop, -1), 'randindices')
+    iterable = PROGRESS(range(limit, stop, -1), 'randindices')
     return [random.randrange(length) for length in iterable]
 
 
@@ -223,15 +223,16 @@ def benchmark_add(start, limit, times):
     is used.
 
     """
-    for exponent in xrange(start, limit + 1):
+    for exponent in range(start, limit + 1):
         timings = []
         count = 10**exponent
-        sl = sc.SortedList(load=int(count ** (1.0 / 3)))
+        sl = sc.SortedList()
+        sl._reset(int(count ** (1.0 / 3)))
 
-        for attempt in xrange(times):
+        for attempt in range(times):
             subtimings = []
 
-            for moment in xrange(10):
+            for moment in range(10):
                 values = randvalues(count)
                 init_sorted_list(sl, count, moment)
                 gc.collect()
@@ -249,22 +250,23 @@ def benchmark_del(start, limit, times):
 
     Start and limit are an inclusive range of magnitudes.
 
-    The load of the sorted list is the square root of the size.
+    The load of the sorted list is the cube root of the size.
 
     Measurements are made by sampling performance at each "moment" of a sorted
     list while items are deleted from it. See `init_sorted_list` for how
     "moment" is used.
 
     """
-    for exponent in xrange(start, limit + 1):
+    for exponent in range(start, limit + 1):
         timings = []
         count = 10**exponent
-        sl = sc.SortedList(load=int(count ** (1.0 / 3)))  # 2)))
+        sl = sc.SortedList()
+        sl._reset(int(count ** (1.0 / 3)))
 
-        for attempt in xrange(times):
+        for attempt in range(times):
             subtimings = []
 
-            for moment in xrange(-5, 0):
+            for moment in range(-5, 0):
                 indices = randindices(count)
                 init_sorted_list(sl, count, moment)
                 gc.collect()
@@ -281,7 +283,7 @@ def display(name, times, size, last=['', 0]):
     "Display performance summary with ratio of ops/sec."
 
     times.sort()
-    median_time = times[len(times) / 2]
+    median_time = times[len(times) // 2]
     operations = size / 100
     ops_sec = operations / median_time
 
