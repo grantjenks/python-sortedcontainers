@@ -1467,7 +1467,7 @@ class SortedList(MutableSequence):
                     return True
 
             for alpha, beta in zip(self, other):
-                if alpha != beta:
+                if alpha is not beta and alpha != beta:
                     return seq_op(alpha, beta)
 
             return seq_op(self_len, len_other)
