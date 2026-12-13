@@ -828,3 +828,19 @@ def test_check():
     slt._len = 5
     with pytest.raises(AssertionError):
         slt._check()
+
+
+def test_compare_shared_nan():
+    missing = float('nan')
+    values = SortedKeyList([missing, 1], key=lambda value: 0)
+    same = [missing, 1]
+    later = [missing, 2]
+
+    assert values == values
+    assert values == same
+    assert not (values != same)
+    assert values < later
+    assert values <= later
+    assert values > [missing, 0]
+    assert values >= [missing, 0]
+    assert values != [float('nan'), 1]
