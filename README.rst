@@ -85,7 +85,8 @@ including sorted ones.
 
 `Sorted Containers`_ is used in popular open source projects such as:
 `Zipline`_, an algorithmic trading library from Quantopian; `Angr`_, a binary
-analysis platform from UC Santa Barbara; `Trio`_, an async I/O library; and
+analysis platform from UC Santa Barbara; `Astropy`_, which uses Sorted Containers
+for an optional table indexing engine; `Trio`_, an async I/O library; and
 `Dask Distributed`_, a distributed computation library supported by Continuum
 Analytics.
 
@@ -96,6 +97,7 @@ Analytics.
 .. _`Python Sorted Collections`: http://www.qtrac.eu/pysorted.html
 .. _`Zipline`: https://github.com/quantopian/zipline
 .. _`Angr`: https://github.com/angr/angr
+.. _`Astropy`: https://github.com/astropy/astropy
 .. _`Trio`: https://github.com/python-trio/trio
 .. _`Dask Distributed`: https://github.com/dask/distributed
 
