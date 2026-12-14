@@ -303,7 +303,7 @@ class SortedDict(dict):
         if type(self) is not SortedDict:
             return self.__class__(self._key, self.items())
         that = SortedDict.__new__(SortedDict)
-        dict.update(that, self)
+        dict.update(that, self.items())
         that._key = self._key
         that._list = self._list.copy()
 
