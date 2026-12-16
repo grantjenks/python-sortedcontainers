@@ -29,6 +29,17 @@ def test_contains():
     assert all(val not in temp for val in range(100, 200))
 
 
+def test_remove_nonreflexive_value_with_ordered_key():
+    from math import isnan
+
+    value = float('nan')
+    values = SortedSet([1.0, value], key=isnan)
+    values.remove(value)
+    assert value not in values
+    assert list(values) == [1.0]
+    values._check()
+
+
 def test_getitem():
     temp = SortedSet(range(100))
     temp._reset(7)

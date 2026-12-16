@@ -1836,7 +1836,8 @@ class SortedKeyList(SortedList):
         while True:
             if _keys[pos][idx] != key:
                 return False
-            if _lists[pos][idx] == value:
+            candidate = _lists[pos][idx]
+            if candidate is value or candidate == value:
                 return True
             idx += 1
             if idx == len_sublist:
@@ -1883,7 +1884,8 @@ class SortedKeyList(SortedList):
         while True:
             if _keys[pos][idx] != key:
                 return
-            if _lists[pos][idx] == value:
+            candidate = _lists[pos][idx]
+            if candidate is value or candidate == value:
                 self._delete(pos, idx)
                 return
             idx += 1
@@ -1935,7 +1937,8 @@ class SortedKeyList(SortedList):
         while True:
             if _keys[pos][idx] != key:
                 raise ValueError(f'{value!r} not in list')
-            if _lists[pos][idx] == value:
+            candidate = _lists[pos][idx]
+            if candidate is value or candidate == value:
                 self._delete(pos, idx)
                 return
             idx += 1
@@ -2277,7 +2280,8 @@ class SortedKeyList(SortedList):
         while True:
             if _keys[pos][idx] != key:
                 return total
-            if _lists[pos][idx] == value:
+            candidate = _lists[pos][idx]
+            if candidate is value or candidate == value:
                 total += 1
             idx += 1
             if idx == len_sublist:
@@ -2367,7 +2371,8 @@ class SortedKeyList(SortedList):
         while True:
             if _keys[pos][idx] != key:
                 raise ValueError(f'{value!r} is not in list')
-            if _lists[pos][idx] == value:
+            candidate = _lists[pos][idx]
+            if candidate is value or candidate == value:
                 loc = self._loc(pos, idx)
                 if start <= loc <= stop:
                     return loc
