@@ -100,6 +100,22 @@ def test_contains():
     slt._check()
 
 
+def test_nonreflexive_value_with_ordered_key():
+    from math import isnan
+
+    value = float('nan')
+    other = float('nan')
+    values = SortedKeyList([1.0, other, value, value], key=isnan)
+
+    assert value in values
+    assert float('nan') not in values
+    assert values.count(value) == 2
+    assert values.index(value) == 2
+    values.discard(value)
+    values.remove(value)
+    assert list(values) == [1.0, other]
+
+
 def test_discard():
     slt = SortedKeyList(key=negate)
 
