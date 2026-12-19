@@ -21,7 +21,7 @@ from collections.abc import ItemsView, KeysView, Mapping, Sequence, ValuesView
 from itertools import chain
 
 from .sortedlist import SortedList, recursive_repr
-from .sortedset import SortedSet
+from .sortedset import SortedSet, _resolve_slice
 
 
 class SortedDict(dict):
@@ -584,6 +584,7 @@ def _view_delitem(self, index):
     _list = _mapping._list
     dict_delitem = dict.__delitem__
     if isinstance(index, slice):
+        index = _resolve_slice(index, len(_list))
         keys = _list[index]
         del _list[index]
         for key in keys:
