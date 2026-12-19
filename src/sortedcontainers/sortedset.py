@@ -21,6 +21,18 @@ from textwrap import dedent
 from .sortedlist import SortedList, recursive_repr
 
 
+def _resolve_slice(index, length):
+    """Evaluate slice bounds once for both lookup and deletion."""
+    start, stop, step = index.indices(length)
+    if step < 0:
+        # A normalized -1 is before the first item, not the last item.
+        if start == -1:
+            return slice(0, 0)
+        if stop == -1:
+            stop = None
+    return slice(start, stop, step)
+
+
 class SortedSet(MutableSet, Sequence):
     """Sorted set is a sorted mutable set.
 
@@ -242,6 +254,7 @@ class SortedSet(MutableSet, Sequence):
         _set = self._set
         _list = self._list
         if isinstance(index, slice):
+            index = _resolve_slice(index, len(_list))
             values = _list[index]
             _set.difference_update(values)
         else:
