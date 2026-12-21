@@ -227,10 +227,12 @@ class SortedDict(dict):
         :raises KeyError: if key not found
 
         """
-        if key not in self:
-            raise KeyError(key)
-        self._list_remove(key)
-        dict.__delitem__(self, key)
+        value = dict.pop(self, key)
+        try:
+            self._list_remove(key)
+        except Exception:
+            dict.__setitem__(self, key, value)
+            raise
 
     def __iter__(self):
         """Return an iterator over the keys of the sorted dict.
