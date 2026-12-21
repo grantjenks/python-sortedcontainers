@@ -73,6 +73,25 @@ def test_delitem():
     temp._check()
 
 
+def test_delitem_with_changed_key_preserves_invariants():
+    # If removing the key from the sorted index fails (the external key
+    # function now maps the key elsewhere), the dict entry must survive:
+    # no phantom keys and no length disagreement afterwards.
+    keys = {i: i for i in range(5)}
+    temp = SortedDict(keys.__getitem__, {i: i * 10 for i in range(5)})
+    keys[2] = 999
+
+    with pytest.raises(ValueError):
+        del temp[2]
+
+    assert len(temp) == 5
+    assert list(temp) == [0, 1, 2, 3, 4]
+    assert dict(temp) == {i: i * 10 for i in range(5)}
+    # Note: _check() cannot pass here because the external key mapping was
+    # changed while the key was stored (see docs); the invariant asserted
+    # above is that dict, index, and length stay mutually consistent.
+
+
 def test_getitem():
     mapping = [(val, pos) for pos, val in enumerate(string.ascii_lowercase)]
     temp = SortedDict(mapping)
