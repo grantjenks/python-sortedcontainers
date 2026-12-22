@@ -334,6 +334,51 @@ def test_difference():
     assert all((val + 20) == that[val] for val in range(80))
 
 
+def test_reflected_difference_set_key():
+    sst = SortedSet([2, 4], key=negate)
+    result = {1, 2, 3, 4} - sst
+    assert result.key is negate
+    assert list(result) == [3, 1]
+
+
+def test_reflected_difference_frozenset_key():
+    sst = SortedSet([2, 4], key=negate)
+    result = frozenset({1, 2, 3, 4}) - sst
+    assert result.key is negate
+    assert list(result) == [3, 1]
+
+
+def test_reflected_difference_iterable_key():
+    sst = SortedSet([2, 4], key=negate)
+    result = [1, 2, 3, 4] - sst
+    assert result.key is negate
+    assert list(result) == [3, 1]
+
+
+def test_reflected_difference_incomparable_values():
+    sst = SortedSet([1], key=str)
+    result = {1, 2, 'b'} - sst
+    assert result.key is str
+    assert list(result) == [2, 'b']
+
+
+def test_reflected_difference_non_iterable():
+    sst = SortedSet([2, 4], key=negate)
+    assert sst.__rsub__(5) is NotImplemented
+
+
+def test_reflected_difference_subclass():
+    class Subclass(SortedSet):
+        pass
+
+    sst = Subclass([2, 4], key=negate)
+    result = {1, 2, 3, 4} - sst
+    assert isinstance(result, Subclass)
+    assert result.key is negate
+    assert list(result) == [3, 1]
+    assert list(Subclass._from_iterable([2, 1])) == [1, 2]
+
+
 def test_difference_update():
     temp = SortedSet(range(100))
     temp._reset(7)

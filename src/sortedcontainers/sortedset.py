@@ -13,7 +13,7 @@ Sorted set implementations:
 
 """
 
-from collections.abc import MutableSet, Sequence, Set
+from collections.abc import Iterable, MutableSet, Sequence, Set
 from itertools import chain
 from operator import eq, ge, gt, le, lt, ne
 from textwrap import dedent
@@ -471,6 +471,13 @@ class SortedSet(MutableSet, Sequence):
         return self._fromset(diff, key=self._key)
 
     __sub__ = difference
+
+    def __rsub__(self, other):
+        """Return values in other but not in self, preserving the sort key."""
+        if not isinstance(other, Iterable):
+            return NotImplemented
+        values = (value for value in other if value not in self)
+        return self.__class__(values, key=self._key)
 
     def difference_update(self, *iterables):
         """Remove all values of `iterables` from this sorted set.
