@@ -524,8 +524,8 @@ class SortedDict(dict):
         :func:`SortedDict.__init__` confuse pickle so customize the reducer.
 
         """
-        items = dict.copy(self)
-        return (type(self), (self._key, items))
+        # Restore entries after construction so values can refer to this mapping.
+        return (type(self), (self._key,), None, None, iter(dict.items(self)))
 
     @recursive_repr()
     def __repr__(self):
