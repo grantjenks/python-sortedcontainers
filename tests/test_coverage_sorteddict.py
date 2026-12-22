@@ -531,6 +531,26 @@ def test_pickle():
     assert alpha._key == beta._key
 
 
+def test_deepcopy_recursive_value():
+    from copy import deepcopy
+
+    original = SortedDict()
+    original['self'] = original
+    clone = deepcopy(original)
+    assert clone is not original
+    assert clone['self'] is clone
+
+
+def test_pickle_recursive_value():
+    import pickle
+
+    original = SortedDict()
+    original['self'] = original
+    clone = pickle.loads(pickle.dumps(original))
+    assert clone is not original
+    assert clone['self'] is clone
+
+
 if platform.python_implementation() == 'CPython':
 
     def test_ref_counts():
